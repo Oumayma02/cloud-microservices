@@ -1,0 +1,12 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: 'users-service'
+    metrics_path: /metrics
+    dns_sd_configs:
+      - names:
+          - 'users-service'
+        type: A
+        port: 3000
+        refresh_interval: 5s
